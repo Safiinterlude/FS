@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREEDOMSEC</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #02225f;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            border-bottom: 3px solid black;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        /* MENU BUTTON */
+
+        .menu-btn {
+            position: absolute;
+            left: 20px;
+            top: 22px;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: -220px;
+            top: 0;
+            width: 200px;
+            height: 100%;
+            background: white;
+            padding-top: 100px;
+            transition: 0.3s;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2);
+
+            z-index: 1000;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+        }
+
+        .sidebar a:hover {
+            background: #eee;
+        }
+
+        /* MAIN AREA */
+
+        .main {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        /* ZIPLOCK BAG */
+
+        .ziplock {
+            position: relative;
+            width: 260px;
+            height: 320px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+
+            /* transparent plastic */
+            background: rgba(255, 255, 255, 0.15);
+
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                inset 0 2px 5px rgba(255, 255, 255, 0.6),
+                inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+
+            overflow: hidden;
+        }
+
+        /* ZIP STRIP */
+
+        .ziplock::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+
+            background:
+                linear-gradient(90deg,
+                    #ff3b3b,
+                    #ffd000,
+                    #2aff00,
+                    #00eaff);
+
+            border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* GLOSSY REFLECTION */
+
+        .ziplock::after {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 20px;
+            width: 60%;
+            height: 60%;
+
+            background: linear-gradient(120deg,
+                    rgba(255, 255, 255, 0.6),
+                    rgba(255, 255, 255, 0.05));
+
+            transform: skewX(-20deg);
+            filter: blur(3px);
+        }
+
+        /* PRODUCT */
+
+        .product {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 190px;
+        }
+
+        /* CAR ROAD */
+
+        .road {
+            position: fixed;
+            bottom: 40px;
+            width: 100%;
+            height: 100px;
+        }
+
+        /* CAR */
+
+        .car {
+            position: absolute;
+            bottom: 0;
+            width: 120px;
+            animation: drive 8s linear infinite;
+        }
+
+        @keyframes drive {
+            0% {
+                left: -150px;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .contact {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .contact input,
+        .contact textarea {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 250px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        .contact button {
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width:768px) {
+
+            .main {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+                margin-top: 40px;
+            }
+
+            .ziplock {
+                width: 220px;
+                height: 280px;
+            }
+
+            header {
+                font-size: 30px;
+            }
+
+            .menu-btn {
+                left: 15px;
+                top: 20px;
+            }
+
+            .contact {
+                padding: 40px 20px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <span class="menu-btn" onclick="toggleMenu()">☰</span>
+        FREEDOMSEC
+
+    </header>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar" id="menu">
+
+        <a href="#contact">Contact</a>
+        <a href="fredsec.html">Catalog</a>
+    </div>
+
+    <!-- PRODUCT AREA -->
+
+    <div class="main">
+        <a href="https://yourshopifystore.com/products/product1"></a>
+        <div class="ziplock">
+            <img class="product" src="sticker2.png">
+        </div>
+        <a href="https://yourshopifystore.com/products/product1"></a>
+        <div class="ziplock">
+            <img class="product" src="New Project (81).png">
+        </div>
+
+    </div>
+    <div id="contact" class="contact">
+
+        <h2>Contact Us</h2>
+
+        <form action="https://formsubmit.co/YOUR@email.com" method="POST">
+
+            <input type="email" name="email" placeholder="Your Email" required>
+
+            <input type="tel" name="phone" placeholder="Phone Number">
+
+            <textarea name="message" placeholder="Message"></textarea>
+
+            <button type="submit">Send</button>
+
+        </form>
+
+    </div>
+    <!-- CAR ANIMATION -->
+
+    <div class="road">
+        <img class="car" src="musty2.png">
+    </div>
+
+    <script>
+
+        function toggleMenu() {
+            let menu = document.getElementById("menu");
+
+            if (menu.style.left === "0px") {
+                menu.style.left = "-220px";
+            } else {
+                menu.style.left = "0px";
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
